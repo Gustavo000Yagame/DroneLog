@@ -18,7 +18,10 @@ public class GlobalExceptionHandler {
         return ResponseEntity.status(HttpStatus.BAD_REQUEST).body(erro);
     }
 
-    //TODO: tratar recurso não encontrado (NOT_FOUND)
-
-    // TODO: avaliar se algum erro comum ainda chega sem tratamento adequado.
+    @ExceptionHandler(RegraDeNegocioException.class)
+    public ResponseEntity<Map<String, String>> tratarRegra2(RegraDeNegocioException ex) {
+        Map<String, String> erro = new HashMap<>();
+        erro.put("erro", ex.getMessage());
+        return ResponseEntity.status(HttpStatus.NOT_FOUND).body(erro);
+    }
 }

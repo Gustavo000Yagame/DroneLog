@@ -5,7 +5,6 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
 public record PilotoRequestDTO(
-        //TODO: colocar atributos que serão requisitados para registro.
 
         @NotNull(message = "O id do piloto não deve ficar vazio")
         Long idPiloto,

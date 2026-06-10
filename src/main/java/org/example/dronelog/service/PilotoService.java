@@ -25,8 +25,6 @@ public class PilotoService {
         );
     }
 
-    //TODO: colocar construtor para chamar métodos.
-
     public List<PilotoResponseDTO> listar(String nome) {
         return pilotoRepository.findAll()
                 .stream()
@@ -48,8 +46,6 @@ public class PilotoService {
         piloto.setEmail(dto.email());
         piloto.setRegistroAnac(dto.registroAnac());
 
-        // TODO: transportar os dados recebidos para a entidade.
-
         return convertParaResponse(pilotoRepository.save(piloto));
     }
 
@@ -62,20 +58,16 @@ public class PilotoService {
         piloto.setRegistroAnac(dto.registroAnac());
         piloto.setMissoes(piloto.getMissoes());
 
-        // TODO: atualizar os campos corretos sem criar outro registro.
-
         return convertParaResponse(pilotoRepository.save(piloto));
     }
 
     public void deletar(Long id) {
         Piloto piloto = buscarPiloto(id);
-
-        // TODO: decidir como tratar pilotos com missões vinculadas.
         pilotoRepository.delete(piloto);
     }
 
     public Piloto buscarPiloto(Long id) {
-        //TODO: fazer o return.
-        return null;
+        return pilotoRepository.findById(id)
+                .orElseThrow(() -> new RuntimeException("Piloto não encontrado"));
     }
 }

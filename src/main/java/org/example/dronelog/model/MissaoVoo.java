@@ -12,15 +12,17 @@ import java.time.LocalDate;
 @NoArgsConstructor
 public class MissaoVoo {
 
-    //TODO: garantir integridade de PK para os registros da entidade.
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idMissao;
 
+    @Column(nullable = false, length = 320)
     private String titulo;
 
+    @Column(nullable = false, length = 500)
     private String localOperacao;
 
+    @Column(nullable = false)
     private LocalDate dataPrevista;
 
     private Double areaMapeadaKm2;
@@ -28,7 +30,6 @@ public class MissaoVoo {
     @Enumerated(EnumType.STRING)
     private StatusMissao status;
 
-    // TODO: relacionar corretamente com o responsável pela operação.
     @ManyToOne
     @JoinColumn(name = "pilotoId")
     private Piloto piloto;
@@ -37,7 +38,4 @@ public class MissaoVoo {
     @JoinColumn(name = "droneId")
     private Drone drone;
 
-    // TODO: relacionar corretamente com o equipamento/drone utilizado.
-
-    // TODO: completar os métodos de acesso necessários para uso nas camadas da API.
 }

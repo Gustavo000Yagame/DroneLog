@@ -1,5 +1,6 @@
 package org.example.dronelog.service;
 
+import lombok.RequiredArgsConstructor;
 import org.example.dronelog.dto.MissaoVooRequestDTO;
 import org.example.dronelog.dto.MissaoVooResponseDTO;
 import org.example.dronelog.exception.RecursoNaoEncontradoException;
@@ -12,17 +13,22 @@ import java.time.LocalDate;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class MissaoVooService {
 
-    //TODO: completar ou alterar.
     private final MissaoVooRepository missaoVooRepository;
     private final PilotoService pilotoService;
 
-
-    public MissaoVooService(MissaoVooRepository missaoVooRepository, PilotoService pilotoService) {
-        this.missaoVooRepository = missaoVooRepository;
-        this.pilotoService = pilotoService;
-
+    private MissaoVooResponseDTO convertParaResponse(MissaoVoo missaoVoo){
+        return new MissaoVooResponseDTO(
+                missaoVoo.getIdMissao(),
+                missaoVoo.getTitulo(),
+                missaoVoo.getLocalOperacao(),
+                missaoVoo.getDataPrevista(),
+                missaoVoo.getAreaMapeadaKm2(),
+                missaoVoo.getPiloto().getNome(),
+                missaoVoo.getDrone().getIdentificador()
+        );
     }
 
     public List<MissaoVooResponseDTO> listar(StatusMissao status, String localOperacao, LocalDate dataPrevista) {
@@ -31,22 +37,37 @@ public class MissaoVooService {
     }
 
     public MissaoVooResponseDTO buscarPorId(Long id) {
-        // TODO: localizar e converter a missão.
-        return null;
+        MissaoVoo missaoVoo = buscarMissao(id);
+                return convertParaResponse(missaoVoo);
     }
 
     public MissaoVooResponseDTO cadastrar(MissaoVooRequestDTO dto) {
-        // TODO: montar a entidade, preencher dados simples e resolver vínculos.
-        return null;
+        MissaoVoo missaoVoo = new MissaoVoo();
+
+        missaoVoo.setIdMissao(dto.idMissao());
+        missaoVoo.setTitulo(dto.titulo());
+        missaoVoo.setLocalOperacao(dto.localOperacao());
+        missaoVoo.setDataPrevista(dto.dataPrevista());
+        missaoVoo.setAreaMapeadaKm2(dto.areaMapeadaKm2());
+
+        return convertParaResponse(missaoVooRepository.save(missaoVoo));
     }
 
     public MissaoVooResponseDTO atualizar(Long id, MissaoVooRequestDTO dto) {
-        // TODO: recuperar o registro existente e aplicar alterações permitidas.
-        return null;
+        MissaoVoo missaoVoo = new MissaoVoo();
+
+        missaoVoo.setIdMissao(dto.idMissao());
+        missaoVoo.setTitulo(dto.titulo());
+        missaoVoo.setLocalOperacao(dto.localOperacao());
+        missaoVoo.setDataPrevista(dto.dataPrevista());
+        missaoVoo.setAreaMapeadaKm2(dto.areaMapeadaKm2());
+
+        return convertParaResponse(missaoVooRepository.save(missaoVoo));
     }
 
     public void deletar(Long id) {
-        // TODO: remover o registro correto.
+        MissaoVoo missaoVoo = buscarMissao(id);
+        missaoVooRepository.delete(missaoVoo);
     }
 
     private MissaoVoo buscarMissao(Long id) {
@@ -54,8 +75,7 @@ public class MissaoVooService {
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Missão de voo não encontrada."));
     }
 
-    private MissaoVooResponseDTO toResponse(MissaoVoo missao) {
-        // TODO: transformar a entidade em resposta sem expor objetos inteiros.
-        return null;
+    public PilotoService getPilotoService() {
+        return pilotoService;
     }
 }

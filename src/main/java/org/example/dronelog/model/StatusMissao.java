@@ -1,6 +1,6 @@
 package org.example.dronelog.model;
 
-public enum     StatusMissao {
+public enum StatusMissao {
     PLANEJADA,
     EM_ANDAMENTO,
     CONCLUIDA,

@@ -8,7 +8,6 @@ import lombok.Setter;
 import java.util.ArrayList;
 import java.util.List;
 
-//TODO: transformar em entidade e colocar métodos de acesso.
 @Entity
 @Getter @Setter
 @NoArgsConstructor
@@ -17,17 +16,17 @@ public class Piloto {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idPiloto;
 
-    //TODO: colocar atributos: nome, registroAnac, email, ativo(boolean)
+    @Column(nullable = false, length = 100)
     private String nome;
 
     private String registroAnac;
 
     private String email;
 
+    @Column(nullable = false)
     private Boolean ativo;
 
-    // TODO: revisar a ligação com os registros que dependem deste piloto.
-    @OneToMany(mappedBy = "piloto")
+    @OneToMany(mappedBy = "piloto", cascade = CascadeType.ALL)
     private List<MissaoVoo> missoes = new ArrayList<>();
 
 }

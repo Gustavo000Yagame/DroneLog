@@ -1,5 +1,6 @@
 package org.example.dronelog.service;
 
+import lombok.RequiredArgsConstructor;
 import org.example.dronelog.dto.DroneRequestDTO;
 import org.example.dronelog.dto.DroneResponseDTO;
 import org.example.dronelog.exception.RecursoNaoEncontradoException;
@@ -10,12 +11,19 @@ import org.springframework.stereotype.Service;
 import java.util.List;
 
 @Service
+@RequiredArgsConstructor
 public class DroneService {
 
     private final DroneRepository droneRepository;
 
-    public DroneService(DroneRepository droneRepository) {
-        this.droneRepository = droneRepository;
+    private DroneResponseDTO toResponse(Drone drone) {
+        return new DroneResponseDTO(
+                drone.getIdDrone(),
+                drone.getIdentificador(),
+                drone.getModelo(),
+                drone.getAutonomiaMinutos(),
+                drone.getDisponivel()
+        );
     }
 
     public List<DroneResponseDTO> listar(Boolean disponivel) {
@@ -47,9 +55,8 @@ public class DroneService {
     public DroneResponseDTO atualizar(Long id, DroneRequestDTO dto) {
         Drone drone = buscarDrone(id);
 
-        // TODO: revisar quais campos precisam entrar na atualização.
         drone.setIdentificador(dto.identificador());
-        drone.setModelo(drone.getModelo());
+        drone.setModelo(dto.modelo());
         drone.setAutonomiaMinutos(dto.autonomiaMinutos());
         drone.setDisponivel(dto.disponivel() != null ? dto.disponivel() : true);
 
@@ -58,23 +65,11 @@ public class DroneService {
 
     public void deletar(Long id) {
         Drone drone = buscarDrone(id);
-        // TODO: pensar no histórico antes da remoção.
         droneRepository.delete(drone);
     }
 
     public Drone buscarDrone(Long id) {
         return droneRepository.findById(id)
                 .orElseThrow(() -> new RecursoNaoEncontradoException("Drone não encontrado."));
-    }
-
-    private DroneResponseDTO toResponse(Drone drone) {
-        return new DroneResponseDTO(
-                drone.getIdDrone(),
-                drone.getIdentificador(),
-                drone.getModelo(),
-                drone.getAutonomiaMinutos(),
-                drone.getDisponivel()
-                //TODO: buscar atributos do drone conforme registro.
-        );
     }
 }

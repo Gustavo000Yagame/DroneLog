@@ -10,11 +10,11 @@ public class SwaggerConfig {
 
     @Bean
     public OpenAPI customOpenAPI() {
-        // TODO: deixar a documentação compatível com o tema da API.
         return new OpenAPI()
                 .info(new Info()
-                        .title("")
+                        .title("DroneLog registra operações de mapeamento, inspeção e monitoramento com drones. ")
                         .version("1.0")
-                        .description(""));
+                        .description("DroneLog a empresa que atravez de proficionais bem qualificados realiza o mapeamento," +
+                                "inspeção eo monitoramento com drones."));
     }
 }

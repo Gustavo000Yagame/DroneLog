@@ -7,5 +7,4 @@ import java.util.List;
 
 public interface PilotoRepository extends JpaRepository<Piloto, Long> {
     List<Piloto> findByPilotoNomePiloto(String nome);
-    // TODO: criar uma consulta simples para apoiar a listagem.
 }

@@ -2,6 +2,8 @@ package org.example.dronelog.controller;
 
 import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
+import jakarta.validation.Valid;
+import lombok.RequiredArgsConstructor;
 import org.example.dronelog.dto.DroneRequestDTO;
 import org.example.dronelog.dto.DroneResponseDTO;
 import org.example.dronelog.service.DroneService;
@@ -14,13 +16,10 @@ import java.util.List;
 @Tag(name = "Drones", description = "Rotas para gerenciamento de drones")
 @RestController
 @RequestMapping("/drones")
+@RequiredArgsConstructor
 public class DroneController {
 
     private final DroneService droneService;
-
-    public DroneController(DroneService droneService) {
-        this.droneService = droneService;
-    }
 
     @Operation(summary = "Lista todos os drones")
     @GetMapping
@@ -28,25 +27,27 @@ public class DroneController {
         return droneService.listar(disponivel);
     }
 
+    @Operation(summary = "Simples metodo para buscar drone por id")
     @GetMapping("/{id}")
     public DroneResponseDTO buscarPorId(@PathVariable Long id) {
         return droneService.buscarPorId(id);
     }
 
+    @Operation(summary = "metodo para cadastrar um novo drone")
     @PostMapping
-    public DroneResponseDTO cadastrar(@RequestBody DroneRequestDTO dto) {
+    public DroneResponseDTO cadastrar(@Valid @RequestBody DroneRequestDTO dto) {
         return droneService.cadastrar(dto);
     }
 
+    @Operation(summary = "metodo para atualizar um drone pelo id")
     @PutMapping("/{id}")
-    public DroneResponseDTO atualizar(@PathVariable Long id, @RequestBody DroneRequestDTO dto) {
-        // TODO: conferir se a atualização segue o mesmo padrão do cadastro.
+    public DroneResponseDTO atualizar(@PathVariable Long id, @Valid @RequestBody DroneRequestDTO dto) {
         return droneService.atualizar(id, dto);
     }
 
+    @Operation(summary = "metodo para deletar um drone expecifico")
     @DeleteMapping("/{id}")
     public ResponseEntity<Void> deletar(@PathVariable Long id) {
-        // TODO: verificar se existe alguma regra antes de remover.
         droneService.deletar(id);
         return ResponseEntity.noContent().build();
     }

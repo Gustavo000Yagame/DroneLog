@@ -10,5 +10,4 @@ public interface MissaoVooRepository extends JpaRepository<MissaoVoo, Long> {
     List<MissaoVoo> findByMissaoVooMissaoVooStatus(Boolean status);
     List<MissaoVoo> findByMissaoVooMissaoVooLocal(String localOperacao);
     List<MissaoVoo> findByMissaoVooMissaoVooDataPrevista(LocalDate dataPrevista);
-    // TODO: definir as consultas necessárias para acompanhamento das missões.
 }

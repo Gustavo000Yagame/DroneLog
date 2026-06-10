@@ -16,16 +16,17 @@ public class Drone {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long idDrone;
 
+    @Column(nullable = false)
     private String identificador;
 
+    @Column(length = 100, nullable = false)
     private String modelo;
 
     private Integer autonomiaMinutos;
 
     private Boolean disponivel;
 
-    // TODO: ajustar o lado adequado para histórico de missões
-    @OneToMany(mappedBy = "drone")
+    @OneToMany(mappedBy = "drone", cascade = CascadeType.ALL)
     private List<MissaoVoo> missoes = new ArrayList<>();
 
 }
